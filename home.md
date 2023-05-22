@@ -54,5 +54,34 @@ How to identify the topological elements of a geometry (vertex, edge, face) to k
 
 Vertices 1, 2, 5, 6, 7, 8 are not modified. Only vertex 3 and 4 are moved.
 
+<br>
+<br>
 
+### Code implementation suggestion
 
+``` JSON
+
+"elements": [
+                {
+                    "id": "83d869f2927f51530a580651ac4313cb",
+                    "area": 0,
+                    "bbox": {},
+                     
+                    // Example of new alias (Moniker) Class
+                    "alias": {
+                        "vertex": [12,34,12,12],
+                        "face": [34],
+                        "edge": [3,6,4,3]
+                    },
+
+                    "units": "m",
+                    "volume": 0,
+                    "IsClosed": false,
+                    "EdgesValue": [],
+                    "FacesValue": [],
+                    "LoopsValue": [],
+                    "TrimsValue": [],
+                }
+            ]
+
+```
