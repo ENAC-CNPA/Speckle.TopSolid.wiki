@@ -46,6 +46,7 @@ How to identify the topological elements of a geometry (vertex, edge, face) to k
 2. Send seconding v1.1 geometry : the Face 1 is modified to create 2 separate surfaces.
 
 <br>
+<br>
 
 ![form-b](images/form-b.png)
 
