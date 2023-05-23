@@ -85,3 +85,18 @@ Vertices 1, 2, 5, 6, 7, 8 are not modified. Only vertex 3 and 4 are moved.
             ]
 
 ```
+
+<br>
+<br>
+
+
+### Tracking methodology
+
+#### Alternative :
+1. Geometry comparison : Like code in Git
+
+2. Object tracking with ID : each ID can have a state (modified, unmodified)
+
+3. Other ???
+
+
