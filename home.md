@@ -77,7 +77,7 @@ Vertices 1, 2, 5, 6, 7, 8 are not modified. Only vertex 3 and 4 are moved.
 
                     // Example of new alias (Moniker) Class
                     "alias": {
-                        "face": [
+                        "faces": [
                             {index, ID, Moniker},
                             {index, ID, Moniker},
                             {index, ID, Moniker}
