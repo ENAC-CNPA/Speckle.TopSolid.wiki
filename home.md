@@ -69,9 +69,9 @@ Vertices 1, 2, 5, 6, 7, 8 are not modified. Only vertex 3 and 4 are moved.
                      
                     // Example of new alias (Moniker) Class
                     "alias": {
-                        "vertex": [12,34,12,12],
-                        "face": [34],
-                        "edge": [3,6,4,3]
+                        "vertex": [12,34,13,15],
+                        "face": [38],
+                        "edge": [3,6,4,8]
                     },
 
                     "units": "m",
