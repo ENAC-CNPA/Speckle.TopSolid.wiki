@@ -74,6 +74,18 @@ Vertices 1, 2, 5, 6, 7, 8 are not modified. Only vertex 3 and 4 are moved.
                         "edge": [3,6,4,8]
                     },
 
+
+                    // Example of new alias (Moniker) Class
+                    "alias": {
+                        "face": [
+                            {index, ID, Moniker},
+                            {index, ID, Moniker},
+                            {index, ID, Moniker}
+                         ],
+                    },
+
+
+
                     "units": "m",
                     "volume": 0,
                     "IsClosed": false,
