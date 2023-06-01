@@ -67,20 +67,13 @@ Vertices 1, 2, 5, 6, 7, 8 are not modified. Only vertex 3 and 4 are moved.
                     "area": 0,
                     "bbox": {},
                      
-                    // Example of new alias (Moniker) Class
-                    "alias": {
-                        "vertex": [12,34,13,15],
-                        "face": [38],
-                        "edge": [3,6,4,8]
-                    },
-
 
                     // Example of new alias (Moniker) Class
                     "alias": {
                         "faces": [
-                            {index, ID, Moniker},
-                            {index, ID, Moniker},
-                            {index, ID, Moniker}
+                            {index, Moniker},
+                            {index, Moniker},
+                            {index, Moniker}
                          ],
                     },
 
@@ -112,6 +105,20 @@ Vertices 1, 2, 5, 6, 7, 8 are not modified. Only vertex 3 and 4 are moved.
 3. Other ???
 
 
+<br>
+<br>
+
 ### Use case
+
+1. Doc A:  Sending an item in Speckle (with Moniker info)
+2. Doc B: In another document import the Speckle element
+3. Doc B: Create a Topsolid Shape with the same Monikers
+4. Doc B: Edit Geometry and Reference in Speckle
+5. Doc A: Reception of the new geometry (with the links of the existing Operations: Coloring 1, etc.)
+
+<br>
+
+![workflow-stream-speckle](images/workflow-stream-speckle.png)
+
 
 
