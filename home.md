@@ -120,18 +120,18 @@ All geometries that remain after the update keep the link to their modifiers (co
                      
                     // Example of new alias Class
                     "alias": {
-                        // List of faces with are Moniker (sorting matters)
+                        // List of faces with are Moniker* (sorting matters)
                         "Faces": [
                             "F142(s132(7),0,1)",
                             "F142(s132(10),0,1)"
                         ],
-                        // List of edges with are Moniker (sorting matters
+                        // List of edges with are Moniker* (sorting matters
                         "Edges": [
                             "E159.1(F142(s132(7),0,1),F159(1),0)",
                             "E159.1(F142(s132(7),0,1),F159(s149(10),0,1),0)"
                         ],
-                        // List of vertices with are Moniker and a hash containing 
-                        // all the monikers of the faces and edges that are connected
+                        // List of vertices with are Moniker* and a hash containing 
+                        // all the Monikers* of the faces and edges that are connected
                         "Vertices": [
                             {
                                 "Moniker": "V159(v149(5),2)",
@@ -143,6 +143,9 @@ All geometries that remain after the update keep the link to their modifiers (co
                             }
                         ]
                     },
+
+                    // * A Moniker is the geometry modification history,
+                    //   it can be compared to a unique identifier. 
 
                     "units": "m",
                     "volume": 0,
