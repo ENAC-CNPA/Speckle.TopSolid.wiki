@@ -24,13 +24,17 @@
 <br>
 
 
-# Features
+# New Features
 
+<br>
+<br>
 
 ## Topological tracking
 
-How to identify the topological elements of a geometry (vertex, edge, face) to keep track of the modifications in Speckle ?
 <br>
+
+How to identify the topological elements of a geometry (vertex, edge, face) to keep track of the modifications in Speckle ?
+
 <br>
 
 
@@ -43,7 +47,7 @@ How to identify the topological elements of a geometry (vertex, edge, face) to k
 ![form-a](images/form-a.png)
 
 <br>
-2. Send seconding v1.1 geometry : the Face 1 is modified to create 2 separate surfaces.
+2. Send seconding v1.0 geometry : the Face 1.1 and 1.2 are merged to create one new surface.
 
 <br>
 <br>
@@ -55,9 +59,56 @@ How to identify the topological elements of a geometry (vertex, edge, face) to k
 Vertices 1, 2, 5, 6, 7, 8 are not modified. Only vertex 3 and 4 are moved.
 
 <br>
+
+### Use case
+
+1. Doc A:  Sending an item in Speckle (with Moniker info)
+2. Doc B: In another document import the Speckle element
+3. Doc B: Create a Topsolid Shape with the same Monikers
+4. Doc B: Edit Geometry and Reference in Speckle
+5. Doc A: Reception of the new geometry (with the links of the existing Operations: Coloring 1, etc.)
+
 <br>
 
-### Code implementation suggestion
+![workflow-stream-speckle](images/workflow-stream-speckle.png)
+
+<br>
+
+### Tracking methodology
+
+#### Alternative :
+1. Geometry comparison : Like code in Git
+
+2. **Object tracking with ID : each ID can have a state (modified, unmodified)**
+
+3. Other ???
+
+<br>
+
+
+<br> 
+
+### Result with object tracking methodology (alias)
+
+- [Commit v1 : original box](https://speckle.xyz/streams/727c048798/commits/fe0bbbe743)
+- [Commit v2 : extrusion modification with face merge](https://speckle.xyz/streams/727c048798/commits/4fd4191e88)
+
+![Geometry-Tracking](images/Geometry-Tracking.gif)
+
+### Conclusion
+
+All geometries that remain after the update keep the link to their modifiers (color, fillet, etc.)
+
+<br>
+
+
+
+<br>
+<br>
+
+## Code implementation suggestion
+
+<br>
 
 ``` JSON
 
@@ -67,17 +118,31 @@ Vertices 1, 2, 5, 6, 7, 8 are not modified. Only vertex 3 and 4 are moved.
                     "area": 0,
                     "bbox": {},
                      
-
-                    // Example of new alias (Moniker) Class
+                    // Example of new alias Class
                     "alias": {
-                        "faces": [
-                            {index, Moniker},
-                            {index, Moniker},
-                            {index, Moniker}
-                         ],
+                        // List of faces with are Moniker (sorting matters)
+                        "Faces": [
+                            "F142(s132(7),0,1)",
+                            "F142(s132(10),0,1)"
+                        ],
+                        // List of edges with are Moniker (sorting matters
+                        "Edges": [
+                            "E159.1(F142(s132(7),0,1),F159(1),0)",
+                            "E159.1(F142(s132(7),0,1),F159(s149(10),0,1),0)"
+                        ],
+                        // List of vertices with are Moniker and a hash containing 
+                        // all the monikers of the faces and edges that are connected
+                        "Vertices": [
+                            {
+                                "Moniker": "V159(v149(5),2)",
+                                "Hash": "00F54800373471341CF5FE075B3768CD"
+                            },
+                            {
+                                "Moniker": "V142(v132(3),2)",
+                                "Hash": "36F4019130AA9DA5066FC2B95D3D9B20"
+                            }
+                        ]
                     },
-
-
 
                     "units": "m",
                     "volume": 0,
@@ -93,32 +158,4 @@ Vertices 1, 2, 5, 6, 7, 8 are not modified. Only vertex 3 and 4 are moved.
 
 <br>
 <br>
-
-
-### Tracking methodology
-
-#### Alternative :
-1. Geometry comparison : Like code in Git
-
-2. Object tracking with ID : each ID can have a state (modified, unmodified)
-
-3. Other ???
-
-
-<br>
-<br>
-
-### Use case
-
-1. Doc A:  Sending an item in Speckle (with Moniker info)
-2. Doc B: In another document import the Speckle element
-3. Doc B: Create a Topsolid Shape with the same Monikers
-4. Doc B: Edit Geometry and Reference in Speckle
-5. Doc A: Reception of the new geometry (with the links of the existing Operations: Coloring 1, etc.)
-
-<br>
-
-![workflow-stream-speckle](images/workflow-stream-speckle.png)
-
-
 
